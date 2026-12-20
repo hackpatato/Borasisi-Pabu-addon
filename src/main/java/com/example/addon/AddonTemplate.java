@@ -2,6 +2,10 @@ package com.example.addon;
 
 import com.example.addon.commands.CommandExample;
 import com.example.addon.hud.HudExample;
+import com.example.addon.modules.ArmorAlert;
+import com.example.addon.modules.AutoSorter;
+import com.example.addon.modules.AutoTrader;
+import com.example.addon.modules.CryptMessage;
 import com.example.addon.modules.ModuleExample;
 import com.mojang.logging.LogUtils;
 import meteordevelopment.meteorclient.addons.GithubRepo;
@@ -24,6 +28,10 @@ public class AddonTemplate extends MeteorAddon {
 
         // Modules
         Modules.get().add(new ModuleExample());
+        Modules.get().add(new AutoSorter());
+        Modules.get().add(new AutoTrader());
+        Modules.get().add(new CryptMessage());
+        Modules.get().add(new ArmorAlert());
 
         // Commands
         Commands.add(new CommandExample());

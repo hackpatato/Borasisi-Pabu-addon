@@ -29,6 +29,8 @@ dependencies {
 
     // Meteor
     implementation(libs.meteor.client)
+    implementation(libs.bcprov)
+    include(libs.bcprov)
 }
 
 java {
@@ -89,4 +91,15 @@ tasks {
             )
         )
     }
+}
+
+for (plan in listOf("SortPlan", "TradePlan", "ArmorState", "ChatFrames")) {
+    val checkPlan = tasks.register<JavaExec>("check$plan") {
+        classpath = sourceSets.test.get().runtimeClasspath
+        mainClass.set("com.example.addon.modules.${plan}Checks")
+        javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+        workingDir = layout.buildDirectory.get().asFile
+    }
+    tasks.test { exclude("**/${plan}Checks.class") }
+    tasks.check { dependsOn(checkPlan) }
 }

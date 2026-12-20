@@ -15,6 +15,7 @@ meteor = "26.3-SNAPSHOT"
 # Mods
 
 [libraries]
+bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version = "1.87" }
 # Fabric base
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }

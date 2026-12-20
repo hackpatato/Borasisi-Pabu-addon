@@ -137,3 +137,96 @@ Here is a brief explanation of the ones you might need to modify:
 ## License
 
 This template is available under the CC0 license. Feel free to use it for your own projects.
+
+## AutoSorter
+
+Open **Example → Auto Sorter** in Meteor. The module starts disabled. Assign
+a registration key, enter a destination group (letters, digits, underscores
+and hyphens), enable the module and press the key while aiming at a reachable
+chest, trapped chest or barrel. Press again to remove the registration.
+Both halves of a double chest share one registration. Registrations use the
+save ID or server address, dimension, position and storage type.
+
+Open each registered container manually. Preview reports a plan locally.
+Choose Put to deposit or Pull to withdraw on subsequent opens. Turn off
+Inventory Tweaks and Auto Replenish while sorting. Any other inventory click
+interrupts the session. Wait for completion before closing the screen.
+
+Use one rule per line, for example
+
+```text
+stone 10 16 64 minecraft:cobblestone
+wood 5 0 32 #minecraft:logs
+books 20 0 1 =minecraft:enchanted_book
+```
+
+The fields are destination group, priority, quantity to keep when depositing,
+target total when withdrawing, and selector. Higher priority wins, then the
+first matching line. Counts apply to the rule across eligible inventory slots.
+A leading equals sign compares item and components with the offhand sample.
+The offhand, equipment and protected hotbar are excluded. Pull skips a stack
+if there is insufficient space to return the entire stack after interruption.
+
+Only use on trusted vanilla-style storage screens. A chest menu does not
+identify its block position. Matching relies on the preceding interaction,
+menu size and initial synchronization. Server plugins can substitute menus.
+If synchronization fails, inspect the cursor before closing the screen.
+The planner checks run with `./gradlew checkSortPlan`. In-game testing is pending.
+
+## AutoTrader
+
+In **Example → Auto Trader**, add one rule per line before enabling the
+module. Whitelist starts empty. All explicitly permits every affordable
+offer except those spending protected resources.
+
+```text
+emerald*12 book*1 enchanted_book*1 unbreaking*3
+emerald*1 - bread*3
+```
+
+The first two fields set maximum payment quantities at the current effective
+price. A dash means no second payment. The third field requires an exact
+output quantity. The optional fourth field gives an enchantment and minimum
+level. Prefix the output with `=` to require the same components as an
+offhand sample. Whitelisted enchanted books need an enchantment or a sample.
+
+Open a merchant with empty payment slots and cursor. Optional Auto Open
+tries the trader under the crosshair once on activation using normal reach.
+The first eligible offer is fixed for this screen. The default limit is one
+purchase. Target Output caps the number of items bought in this session.
+The module stops on price or offer changes, inventory conflicts, insufficient
+space, manual interaction or a sync timeout. Reopen the screen to start
+another session. Auto Close applies when a purchase limit is reached.
+Disable Inventory Tweaks and Auto Replenish while trading.
+
+Vanilla can fill payment slots from any inventory stack, including hotbar
+items. Protect payment types you want to keep. Check the cursor and unused
+payments after interruption. Run `./gradlew checkTradePlan` for offline
+checks. Live trading and network timing still require in-game testing.
+
+## ArmorAlert
+
+Enable **Example → Armor Alert** to monitor head, chest, leg and foot gear,
+including Elytra. Low and critical warnings default to 20% and 10% remaining.
+Monitoring pauses if Critical is greater than or equal to Low. A newly
+equipped low item can trigger an immediate warning.
+
+Alerts stay local. Choose chat, a Meteor toast or both and optionally enable
+sound and recovery messages. Repeat defaults to zero (off). Cooldown applies
+per player, equipment slot and severity, so a low warning will not delay the
+first critical warning. Timers use 20 client ticks per second.
+
+Friends and Others are separate opt-ins. Visible players are checked every
+ten ticks. Only explicit damage data on their client-side equipment is used.
+Remote notifications omit numbers. A server can hide or alter equipment
+data, and missing damage data can prevent a recovery notice.
+
+Run `./gradlew checkArmorState` for offline checks. In-game notification
+delivery and multiplayer synchronization remain unverified.
+
+## CryptMessage
+
+See [profile setup, chat modes and protocol limits](CRYPTMESSAGE.md).
+Prefix mode defaults to `!crypt `. Keys are session-only. Exchange keys
+outside Minecraft. Password profiles use the bundled Bouncy Castle 1.87
+Argon2id implementation. Run `./gradlew checkChatFrames` for offline checks.
