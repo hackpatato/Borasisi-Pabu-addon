@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "id": "addon-template",
+  "id": "borasisi-pabu-addon",
   "version": "${version}",
-  "name": "Addon Template",
-  "description": "An addon template for Meteor Client addons.",
+  "name": "Borasisi-Pabu-Addon",
+  "description": "Storage sorting, villager trading, armor alerts and encrypted chat for Meteor Client.",
   "authors": [
-    "seasnail"
+    "HACKPATATO"
   ],
   "contact": {
-    "sources": "https://github.com/MeteorDevelopment/meteor-addon-template"
+    "sources": "https://github.com/hackpatato/Borasisi-Pabu-addon"
   },
   "icon": "assets/template/icon.png",
   "environment": "client",

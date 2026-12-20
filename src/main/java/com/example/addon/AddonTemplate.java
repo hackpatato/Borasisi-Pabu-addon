@@ -5,6 +5,9 @@ import com.example.addon.hud.HudExample;
 import com.example.addon.modules.ArmorAlert;
 import com.example.addon.modules.AutoSorter;
 import com.example.addon.modules.AutoTrader;
+import com.example.addon.modules.AutoWither;
+import com.example.addon.modules.ContainerSearch;
+import com.example.addon.modules.ChorusControl;
 import com.example.addon.modules.CryptMessage;
 import com.example.addon.modules.ModuleExample;
 import com.mojang.logging.LogUtils;
@@ -19,12 +22,12 @@ import org.slf4j.Logger;
 
 public class AddonTemplate extends MeteorAddon {
     public static final Logger LOG = LogUtils.getLogger();
-    public static final Category CATEGORY = new Category("Example");
-    public static final HudGroup HUD_GROUP = new HudGroup("Example");
+    public static final Category CATEGORY = new Category("Borasisi-Pabu");
+    public static final HudGroup HUD_GROUP = new HudGroup("Borasisi-Pabu");
 
     @Override
     public void onInitialize() {
-        LOG.info("Initializing Meteor Addon Template");
+        LOG.info("Initializing Borasisi-Pabu-Addon by HACKPATATO");
 
         // Modules
         Modules.get().add(new ModuleExample());
@@ -32,6 +35,9 @@ public class AddonTemplate extends MeteorAddon {
         Modules.get().add(new AutoTrader());
         Modules.get().add(new CryptMessage());
         Modules.get().add(new ArmorAlert());
+        Modules.get().add(new AutoWither());
+        Modules.get().add(new ContainerSearch());
+        Modules.get().add(new ChorusControl());
 
         // Commands
         Commands.add(new CommandExample());
@@ -52,6 +58,6 @@ public class AddonTemplate extends MeteorAddon {
 
     @Override
     public GithubRepo getRepo() {
-        return new GithubRepo("MeteorDevelopment", "meteor-addon-template");
+        return new GithubRepo("hackpatato", "Borasisi-Pabu-addon");
     }
 }

@@ -42,7 +42,7 @@ of 32 random bytes. Use a secure channel outside the game for key exchange.
 
 ## Using the module
 
-1. In a world, enable **Example → Crypt Message**. Choose a local profile
+1. In a world, enable **Borasisi-Pabu → Crypt Message**. Choose a local profile
    name with 1 to 24 ASCII letters, digits, underscores or hyphens.
 2. Choose **Create + copy key**. Transfer the CMK1 value privately outside
    Minecraft. Save it in a password manager if you need to reconnect. The

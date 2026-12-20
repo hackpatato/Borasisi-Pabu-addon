@@ -93,12 +93,14 @@ tasks {
     }
 }
 
-for (plan in listOf("SortPlan", "TradePlan", "ArmorState", "ChatFrames")) {
+for (plan in listOf("SortPlan", "TradePlan", "ArmorState", "ChatFrames", "WitherPlan", "ContainerQuery", "ChorusTracker")) {
     val checkPlan = tasks.register<JavaExec>("check$plan") {
         classpath = sourceSets.test.get().runtimeClasspath
         mainClass.set("com.example.addon.modules.${plan}Checks")
         javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
-        workingDir = layout.buildDirectory.get().asFile
+        val checkDir = layout.buildDirectory.dir("checks/$plan").get().asFile
+        workingDir = checkDir
+        doFirst { checkDir.mkdirs() }
     }
     tasks.test { exclude("**/${plan}Checks.class") }
     tasks.check { dependsOn(checkPlan) }

@@ -1,146 +1,31 @@
-# Meteor Addon Template
+# Borasisi-Pabu-Addon by HACKPATATO
 
-A template to allow easy usage of the Meteor Addon API.
+A client-side [Meteor Client](https://meteorclient.com/) addon for Minecraft Java Edition.
+Open the **Borasisi-Pabu** category in Meteor to configure these modules.
 
-### How to use
+| Module | What it does | Default behavior |
+| --- | --- | --- |
+| [AutoSorter](#autosorter) | Moves items between your inventory and registered storage | Previews transfers without moving items |
+| [AutoTrader](#autotrader) | Repeats a selected villager or wandering trader offer | Empty whitelist and one purchase per session |
+| [ArmorAlert](#armoralert) | Warns about low armor and Elytra durability | Local warnings at 20% and 10% |
+| [CryptMessage](#cryptmessage) | Exchanges encrypted messages with players who share a key | Encrypts messages starting with `!crypt ` |
+| [AutoWither](#autowither) | Builds one Wither structure at a selected site | Requires a preview and separate final confirmation |
+| [ContainerSearch](#containersearch) | Finds matching slots in open storage | Searches names and item IDs in storage only |
+| [ChorusControl](#choruscontrol) | Marks your landing after eating Chorus Fruit | Shows a purple marker for 60 ticks |
 
-#### Use GitHub Template (Recommended)
+## Installation
 
-- Click the green `Use this template` button in the top right corner of this page.  
-  This will create a new repository with this template and a clean history.
+This build targets Minecraft **26.3**, Fabric Loader **0.19.5**, Meteor Client
+**26.3-SNAPSHOT** and Java **25**.
 
-#### Clone Manually
-
-- Alternatively, clone this repository using these commands for a clean history:
-  ```bash
-  git clone --depth 1 https://github.com/MeteorDevelopment/meteor-addon-template your-addon-name
-  cd your-addon-name
-  rm -rf .git
-  git init
-  git add .
-  git commit -m "Initial commit from template"
-  ```
-
-#### Development
-
-- Use this template to add custom modules, commands, HUDs, and other features to Meteor Client.
-- To test, run the `Minecraft Client` configuration in your IDE.
-  This will start a Minecraft client with the Meteor Client mod and your addon loaded.
-- To build, run the gradle `build` task. This will create a JAR file in the `build/libs` folder.
-    - Move the JAR file to the `mods` folder of your Minecraft installation, alongside the Meteor Client mod and run the
-      game.
-
-### Updating to newer Minecraft versions
-
-To update this template to a newer Minecraft version, follow these steps:
-
-1. Ensure a Meteor Client snapshot is available for the new Minecraft version.
-2. Update `gradle/libs.versions.toml` (the versions catalog):
-    - Set the version entries to the new versions. Common keys to update are:
-        - `versions.minecraft` - Minecraft version
-        - `versions.fabric-loader` - Fabric loader version
-        - `versions.meteor` - Meteor Client snapshot version
-    - If your addon depends on other libraries listed under the `[libraries]` section, update their versions there as
-      needed.
-    - After editing, refresh Gradle dependencies and rebuild your project in the IDE.
-3. Update Loom:
-    - Change the `loom` version in `gradle/libs.versions.toml` (the `versions.loom` entry) to the latest version
-      compatible with the new Minecraft version.
-4. Update the Gradle wrapper:
-    - Run the wrapper update command for your platform. Examples:
-      - Unix / macOS / Windows (Powershell): `./gradlew wrapper --gradle-version <version> && ./gradlew wrapper`
-      - Windows (cmd.exe): `gradlew.bat wrapper --gradle-version <version> && gradlew.bat wrapper`
-    - This updates and regenerates the Gradle Wrapper scripts (`gradlew`, `gradlew.bat`, etc.) for the specified version.
-5. Update your source code:
-    - Adjust for Minecraft source changes: method names, imports, mixins, etc.
-    - Check for Meteor Client API changes that may affect your addon by comparing against the
-      [master branch](https://github.com/MeteorDevelopment/meteor-client/tree/master).
-6. Build and test:
-    - Run the gradle `build` task.
-    - Confirm the build succeeds and your addon works with the new Minecraft version.
-
-### Project structure
-
-```text
-.
-│── .github
-│   ╰── workflows
-│       │── dev_build.yml
-│       ╰── pull_request.yml
-│── gradle
-│   │── libs.versions.toml
-│   ╰── wrapper
-│       │── gradle-wrapper.jar
-│       ╰── gradle-wrapper.properties
-│── src
-│   ╰── main
-│       │── java
-│       │   ╰── com
-│       │       ╰── example
-│       │           ╰── addon
-│       │               │── commands
-│       │               │   ╰── CommandExample
-│       │               │── hud
-│       │               │   ╰── HudExample
-│       │               │── modules
-│       │               │   ╰── ModuleExample
-│       │               ╰── AddonTemplate
-│       ╰── resources
-│           │── assets
-│           │   ╰── template
-│           │       ╰── icon.png
-│           │── addon-template.mixins.json
-│           ╰── fabric.mod.json
-│── .editorconfig
-│── .gitignore
-│── build.gradle.kts
-│── gradle.properties
-│── gradlew
-│── gradlew.bat
-│── LICENSE
-│── README.md
-╰── settings.gradle.kts
-```
-
-This is the default project structure. Each folder/file has a specific purpose.  
-Here is a brief explanation of the ones you might need to modify:
-
-- `.github/workflows`: Contains the GitHub Actions configuration files.
-- `gradle`: Contains the Gradle wrapper files and the versions catalog.  
-  - `libs.versions.toml`: Defines version numbers for Minecraft, Loom, Meteor, and other dependencies.
-  - `wrapper`: Contains the Gradle wrapper executable files.  
-    To update the Gradle wrapper executable itself, run the wrapper update command (examples are shown above).
-- `src/main/java/com/example/addon`: Contains the main class of the addon.  
-  Here you can register your custom commands, modules, and HUDs.  
-  Edit the `getPackage` method to reflect the package of your addon.
-- `src/main/resources`: Contains the resources of the addon.
-    - `assets`: Contains the assets of the addon.  
-      You can add your own assets here, separated in subfolders.
-        - `template`: Contains the assets of the template.  
-          You can replace the `icon.png` file with your own addon icon.  
-          Also, rename this folder to reflect the name of your addon.
-    - `addon-template.mixins.json`: Contains the Mixin configuration for the addon.  
-      You can add your own mixins in the `client` array.
-    - `fabric.mod.json`: Contains the metadata of the addon.  
-      Edit the various fields to reflect the metadata of your addon.
-- `build.gradle.kts`: Contains the Gradle build script.  
-  You can manage the dependencies of the addon here.  
-  Remember to keep the `fabric-loom` version up-to-date.
-- `gradle.properties`: Contains additional build properties used by the build script
-  (for example `maven_group` and `archives_base_name`).  
-  Dependency and platform version numbers are stored in `gradle/libs.versions.toml`.
-- `LICENSE`: Contains the license of the addon.  
-  You can edit this file to change the license of your addon.
-- `README.md`: Contains the documentation of the addon.  
-  You can edit this file to reflect the documentation of your addon, and showcase its features.
-
-## License
-
-This template is available under the CC0 license. Feel free to use it for your own projects.
+1. Install Fabric Loader and place the matching Meteor Client JAR in your Minecraft instance’s `mods` folder.
+2. Download the addon JAR from [Releases](https://github.com/hackpatato/Borasisi-Pabu-addon/releases) or [build it locally](#build-and-test).
+3. Remove any previous copy of the addon, including `addon-template-0.1.0.jar`, before adding `Borasisi-Pabu-Addon-0.1.0.jar` to the same folder.
+4. Launch the Fabric profile. With Meteor’s title screen credits enabled, look for **Borasisi-Pabu-Addon by HACKPATATO**.
 
 ## AutoSorter
 
-Open **Example → Auto Sorter** in Meteor. The module starts disabled. Assign
+Open **Borasisi-Pabu → Auto Sorter** in Meteor. The module starts disabled. Assign
 a registration key, enter a destination group (letters, digits, underscores
 and hyphens), enable the module and press the key while aiming at a reachable
 chest, trapped chest or barrel. Press again to remove the registration.
@@ -171,11 +56,11 @@ Only use on trusted vanilla-style storage screens. A chest menu does not
 identify its block position. Matching relies on the preceding interaction,
 menu size and initial synchronization. Server plugins can substitute menus.
 If synchronization fails, inspect the cursor before closing the screen.
-The planner checks run with `./gradlew checkSortPlan`. In-game testing is pending.
+
 
 ## AutoTrader
 
-In **Example → Auto Trader**, add one rule per line before enabling the
+In **Borasisi-Pabu → Auto Trader**, add one rule per line before enabling the
 module. Whitelist starts empty. All explicitly permits every affordable
 offer except those spending protected resources.
 
@@ -201,12 +86,11 @@ Disable Inventory Tweaks and Auto Replenish while trading.
 
 Vanilla can fill payment slots from any inventory stack, including hotbar
 items. Protect payment types you want to keep. Check the cursor and unused
-payments after interruption. Run `./gradlew checkTradePlan` for offline
-checks. Live trading and network timing still require in-game testing.
+payments after interruption.
 
 ## ArmorAlert
 
-Enable **Example → Armor Alert** to monitor head, chest, leg and foot gear,
+Enable **Borasisi-Pabu → Armor Alert** to monitor head, chest, leg and foot gear,
 including Elytra. Low and critical warnings default to 20% and 10% remaining.
 Monitoring pauses if Critical is greater than or equal to Low. A newly
 equipped low item can trigger an immediate warning.
@@ -221,12 +105,93 @@ ten ticks. Only explicit damage data on their client-side equipment is used.
 Remote notifications omit numbers. A server can hide or alter equipment
 data, and missing damage data can prevent a recovery notice.
 
-Run `./gradlew checkArmorState` for offline checks. In-game notification
-delivery and multiplayer synchronization remain unverified.
-
 ## CryptMessage
 
-See [profile setup, chat modes and protocol limits](CRYPTMESSAGE.md).
-Prefix mode defaults to `!crypt `. Keys are session-only. Exchange keys
-outside Minecraft. Password profiles use the bundled Bouncy Castle 1.87
-Argon2id implementation. Run `./gradlew checkChatFrames` for offline checks.
+Enable **Borasisi-Pabu → Crypt Message** and follow the
+[profile setup guide](CRYPTMESSAGE.md#using-the-module). Exchange keys
+outside Minecraft. Profiles are cleared when you disconnect or disable the
+module. Bouncy Castle 1.87 is bundled for Argon2id password profiles.
+
+In Prefix mode, type `!crypt hello` to encrypt `hello`. Ordinary chat remains
+public. Commands and private-message commands are outside this protection.
+Read the [privacy and compatibility limits](CRYPTMESSAGE.md#limits) before use.
+
+## AutoWither
+
+**A summoned Wither can destroy blocks and harm nearby entities.** Use an
+isolated test world on a difficulty above Peaceful.
+
+1. Bind two different keys for **Build Key** and **Confirm Key**. Put four
+   Soul Sand or Soul Soil blocks and three Wither Skeleton skulls in the
+   hotbar. Mixed materials and split stacks are supported.
+2. Choose **Upright** or **Flat**. Face the site and aim at the top of a
+   solid floor block under the stem. Flat mode requires floor support below
+   all seven placements and extends the skull row toward you.
+3. Enable Auto Wither and press Build Key to preview the layout. The red
+   outline marks the last skull. Stay still and press Build Key again to
+   place the four soul blocks and the two outer skulls.
+4. Wait for the final warning. Press Confirm Key to summon, or disable the
+   module to leave the structure unfinished. Each prompt expires after
+   30 seconds at 20 ticks per second.
+
+The module uses the hotbar and restores the original selection after each
+interaction. Movement, a competing inventory action, an obstructed site or
+a timeout stops the attempt. Disable Inventory Tweaks and Auto Replenish
+before building. A stop leaves placed blocks in the world. Inspect the site
+before restarting. With One Shot off, another build still needs a new
+manual selection.
+
+## ContainerSearch
+
+Enable **Borasisi-Pabu → Container Search** and open a chest, double chest,
+barrel, ender chest or shulker box. Click the search field beside the
+inventory label or press **Ctrl+F**. Type part of a display name or an item
+ID such as `minecraft:oak_log`. The number counts matching slots, including
+duplicates. Search only changes the display.
+
+- **Right-click** the field to clear it. **Enter** or **Escape** releases
+  keyboard focus and keeps the results. Press Escape again to close storage.
+- **Include Inventory** extends the search to your inventory and hotbar.
+  **Remember Query** keeps the text across screens until disconnect or disable.
+- **Include Tags** enables searches such as `#minecraft:logs`.
+  **Include Components** matches component IDs such as `@minecraft:custom_name`.
+  It does not inspect arbitrary component values.
+- Matching ignores case by default. Adjust the highlight color, dimming
+  and match count in module settings.
+
+## ChorusControl
+
+Enable **Borasisi-Pabu → Chorus Control**, eat a Chorus Fruit and move away
+from the landing point to see the diamond and four corner marks at your feet.
+Enable **Tracer** for a line back to that point. You can change both colors
+and adjust **Duration** in ticks.
+
+This is a **post-teleport marker**. Minecraft 26.3 applies the server's
+position before acknowledging it. The module leaves that exchange unchanged
+and offers no advance preview, confirmation key or cancellation.
+
+The module waits up to **6 ticks** after you finish eating for a single
+teleport acknowledgement and a matching chorus sound at the destination.
+Adjust **Timeout** if needed. Servers that suppress the sound or change the
+event order may produce no marker. Another teleport, a world change,
+disconnecting or disabling the module clears the marker.
+
+## Build and test
+
+With JDK 25 installed, run the Gradle wrapper from the repository root.
+
+```sh
+./gradlew build
+```
+
+On Windows, run `gradlew.bat build`. The output is
+`build/libs/Borasisi-Pabu-Addon-0.1.0.jar`.
+
+The build runs seven offline checks. To run them separately, use
+`./gradlew checkSortPlan checkTradePlan checkArmorState checkChatFrames checkWitherPlan checkContainerQuery checkChorusTracker`.
+Chorus teleport rendering, multiplayer synchronization, server-specific menus and signed chat still
+need testing on the intended server.
+
+## License
+
+The project uses the [BSD 3-Clause License](LICENSE).
