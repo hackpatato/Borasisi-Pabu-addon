@@ -93,7 +93,7 @@ tasks {
     }
 }
 
-for (plan in listOf("SortPlan", "TradePlan", "ArmorState", "ChatFrames", "WitherPlan", "ContainerQuery", "ChorusTracker")) {
+for (plan in listOf("SortPlan", "TradePlan", "ArmorState", "ChatFrames", "WitherPlan", "ContainerQuery", "HitTracker", "CraftPlan", "ReplyPolicy")) {
     val checkPlan = tasks.register<JavaExec>("check$plan") {
         classpath = sourceSets.test.get().runtimeClasspath
         mainClass.set("com.example.addon.modules.${plan}Checks")

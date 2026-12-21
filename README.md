@@ -11,7 +11,9 @@ Open the **Borasisi-Pabu** category in Meteor to configure these modules.
 | [CryptMessage](#cryptmessage) | Exchanges encrypted messages with players who share a key | Encrypts messages starting with `!crypt ` |
 | [AutoWither](#autowither) | Builds one Wither structure at a selected site | Requires a preview and separate final confirmation |
 | [ContainerSearch](#containersearch) | Finds matching slots in open storage | Searches names and item IDs in storage only |
-| [ChorusControl](#choruscontrol) | Marks your landing after eating Chorus Fruit | Shows a purple marker for 60 ticks |
+| [Hitmarkers](#hitmarkers) | Shows confirmed hits at the crosshair | Mint chevrons for 220 ms, sound off |
+| [ExtraCraft](#extracraft) | Repeats an unlocked crafting recipe | Preview only, no shortcut assigned |
+| [AutoReply](#autoreply) | Sends private replies to selected players | Signed whispers from Meteor friends only when enabled |
 
 ## Installation
 
@@ -20,7 +22,7 @@ This build targets Minecraft **26.3**, Fabric Loader **0.19.5**, Meteor Client
 
 1. Install Fabric Loader and place the matching Meteor Client JAR in your Minecraft instance’s `mods` folder.
 2. Download the addon JAR from [Releases](https://github.com/hackpatato/Borasisi-Pabu-addon/releases) or [build it locally](#build-and-test).
-3. Remove any previous copy of the addon, including `addon-template-0.1.0.jar`, before adding `Borasisi-Pabu-Addon-0.1.0.jar` to the same folder.
+3. Remove any previous copy of the addon, including `addon-template-0.1.0.jar`, before adding `Borasisi-Pabu-Addon-0.2.0.jar` to the same folder.
 4. Launch the Fabric profile. With Meteor’s title screen credits enabled, look for **Borasisi-Pabu-Addon by HACKPATATO**.
 
 ## AutoSorter
@@ -49,7 +51,10 @@ The fields are destination group, priority, quantity to keep when depositing,
 target total when withdrawing, and selector. Higher priority wins, then the
 first matching line. Counts apply to the rule across eligible inventory slots.
 A leading equals sign compares item and components with the offhand sample.
-The offhand, equipment and protected hotbar are excluded. Pull skips a stack
+The offhand, equipment, protected hotbar and protected item types are excluded
+from both transfers and counts. For example, if birch logs are protected,
+they do not count toward the keep or pull target for `#minecraft:logs`.
+Pull skips a stack
 if there is insufficient space to return the entire stack after interruption.
 
 Only use on trusted vanilla-style storage screens. A chest menu does not
@@ -159,22 +164,87 @@ duplicates. Search only changes the display.
 - Matching ignores case by default. Adjust the highlight color, dimming
   and match count in module settings.
 
-## ChorusControl
+## Hitmarkers
 
-Enable **Borasisi-Pabu → Chorus Control**, eat a Chorus Fruit and move away
-from the landing point to see the diamond and four corner marks at your feet.
-Enable **Tracer** for a line back to that point. You can change both colors
-and adjust **Duration** in ticks.
+Enable **Borasisi-Pabu → Hitmarkers**. Two small chevrons appear beside the
+crosshair when the server reports damage from your attack. Adjust Duration
+(milliseconds), Scale, Color (including opacity), Fade and Sound. Players,
+Mobs and Projectiles are enabled by default. Repeated hits refresh one marker.
 
-This is a **post-teleport marker**. Minecraft 26.3 applies the server's
-position before acknowledging it. The module leaves that exchange unchanged
-and offers no advance preview, confirmation key or cancellation.
+Melee hits require an attack on the same target within the last second.
+Arrows and thrown tridents must still be identifiable as yours when damage
+arrives. Missing damage events, long latency, secondary sweep targets and
+projectiles removed early can result in no marker. The packet does not
+report the amount of health lost. There is no estimated-hit mode.
 
-The module waits up to **6 ticks** after you finish eating for a single
-teleport acknowledgement and a matching chorus sound at the destination.
-Adjust **Timeout** if needed. Servers that suppress the sound or change the
-event order may produce no marker. Another teleport, a world change,
-disconnecting or disabling the module clears the marker.
+## ExtraCraft
+
+1. Open **Borasisi-Pabu → Extra Craft** and bind **Start Key** to a spare
+   keyboard key. Use a shortcut you will not type in the recipe book.
+2. Set **Output** to an item ID such as `minecraft:crafting_table`. If
+   multiple unlocked recipes produce it, set **Ingredient** to an item ID
+   that distinguishes one recipe. For example, `minecraft:oak_planks` can
+   distinguish a stick recipe from the bamboo variant. The server may
+   still use any permitted plank type, including stacks in your hotbar.
+3. Enable the module. Open your survival inventory (2×2) or a crafting
+   table (3×3) with the grid and cursor empty. Press **Start Key** in
+   **Preview** to see the expected output, ingredients and estimated
+   batch count within the session cap in local chat. Preview moves nothing.
+4. Disable Auto Sorter, Auto Trader, Inventory Tweaks and Auto Replenish
+   before crafting. Choose **Once** for one batch, **Amount** for up to
+   the configured number of batches or **Repeat** to continue until the
+   session cap or an earlier stop. Press **Start Key** on the crafting
+   screen to begin. One batch can produce multiple items.
+5. Press the key again to stop. A manual inventory click, screen change or
+   sync timeout also stops the session. A request already sent can still
+   finish. Inspect the grid before restarting.
+
+Minecraft 26.3 sends session-specific recipe display IDs. ExtraCraft
+resolves your item IDs against the current recipe book and requires one
+matching shaped or shapeless recipe with known ingredients and one fixed
+result. It checks the actual output and ingredients before collecting a
+batch. Modified ingredients can prevent crafting. Leave room for both
+the output and returned items such as buckets. Server-specific recipes
+and menus are unverified.
+
+## AutoReply
+
+Configure **Borasisi-Pabu → Auto Reply** before enabling it. Once enabled,
+it sends a private message automatically when a Meteor friend whispers to
+you. Add other players by exact account name under **Allowlist**, one per
+line. Friends take priority when both lists match. Set **Friend Reply** and
+**Allowlist Reply** separately. A blank reply skips that group.
+
+- **Away Only** requires an unfocused game window. It starts off.
+- **Mentions** optionally matches a public `@YourName` or a case-insensitive
+  literal **Trigger** of up to 48 characters. Replies still go privately.
+- Each reply begins with `[AutoReply]`. Reply text can contain up to 200
+  characters. Avoid secrets. These commands are outside CryptMessage
+  encryption and the server can read them. Selectors, control characters
+  and recognized CryptMessage or automatic reply markers are rejected.
+- Defaults allow one reply every 10 seconds globally, one per sender every
+  120 seconds and 10 total per connection or activation. Repeated identical
+  requests from one sender are ignored. Only one reply can wait for the
+  next client tick. Disabling or disconnecting clears pending work.
+- **Server Commands** accepts one address and alias per line, for example
+  `play.example.org tell`. The default is `msg`. Only a vanilla-style
+  `msg` command and its `tell` or `w` redirects are supported. If the
+  command is unavailable, the module sends nothing.
+
+Only use this on trusted servers. The module checks signed player messages
+and the current player list. It skips system text, unsigned or filtered
+messages, messages with replacement content and recognized CM1 frames.
+Plugin-formatted whispers may be ignored. Servers control chat types and
+command behavior. Third-party bots without recognizable markers may receive
+a reply within the configured limits.
+
+## ChorusControl availability
+
+ChorusControl is unavailable on the standard Minecraft 26.3 protocol.
+The player position packet has no cause field. The chorus sound follows
+the position update and carries no matching teleport ID. Holding the next
+update after eating could delay an unrelated correction. The previous
+landing marker was removed. The addon leaves teleport handling unchanged.
 
 ## Build and test
 
@@ -185,11 +255,12 @@ With JDK 25 installed, run the Gradle wrapper from the repository root.
 ```
 
 On Windows, run `gradlew.bat build`. The output is
-`build/libs/Borasisi-Pabu-Addon-0.1.0.jar`.
+`build/libs/Borasisi-Pabu-Addon-0.2.0.jar`.
 
-The build runs seven offline checks. To run them separately, use
-`./gradlew checkSortPlan checkTradePlan checkArmorState checkChatFrames checkWitherPlan checkContainerQuery checkChorusTracker`.
-Chorus teleport rendering, multiplayer synchronization, server-specific menus and signed chat still
+The build runs nine offline checks. To run them separately, use
+`./gradlew checkSortPlan checkTradePlan checkArmorState checkChatFrames checkWitherPlan checkContainerQuery checkHitTracker checkCraftPlan checkReplyPolicy`.
+AutoReply delivery, ExtraCraft screen interactions, hitmarker rendering,
+multiplayer synchronization, server-specific menus and signed chat still
 need testing on the intended server.
 
 ## License

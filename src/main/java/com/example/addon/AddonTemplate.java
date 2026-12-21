@@ -5,9 +5,11 @@ import com.example.addon.hud.HudExample;
 import com.example.addon.modules.ArmorAlert;
 import com.example.addon.modules.AutoSorter;
 import com.example.addon.modules.AutoTrader;
+import com.example.addon.modules.AutoReply;
 import com.example.addon.modules.AutoWither;
 import com.example.addon.modules.ContainerSearch;
-import com.example.addon.modules.ChorusControl;
+import com.example.addon.modules.Hitmarkers;
+import com.example.addon.modules.ExtraCraft;
 import com.example.addon.modules.CryptMessage;
 import com.example.addon.modules.ModuleExample;
 import com.mojang.logging.LogUtils;
@@ -34,10 +36,12 @@ public class AddonTemplate extends MeteorAddon {
         Modules.get().add(new AutoSorter());
         Modules.get().add(new AutoTrader());
         Modules.get().add(new CryptMessage());
+        Modules.get().add(new AutoReply());
         Modules.get().add(new ArmorAlert());
         Modules.get().add(new AutoWither());
         Modules.get().add(new ContainerSearch());
-        Modules.get().add(new ChorusControl());
+        Modules.get().add(new Hitmarkers());
+        Modules.get().add(new ExtraCraft());
 
         // Commands
         Commands.add(new CommandExample());

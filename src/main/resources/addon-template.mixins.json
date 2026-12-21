@@ -6,7 +6,9 @@
     "ContainerSearchMixin",
     "CryptChatScreenMixin",
     "CryptChatListenerMixin",
+    "AutoReplyMixin",
     "PlacementAckMixin",
+    "HitmarkersMixin",
     "ExampleMixin"
   ],
   "injectors": {

@@ -56,7 +56,8 @@ final class SortPlan {
             int held = 0;
             for (int j = chestSize; j < work.size(); j++) {
                 ItemStack item = work.get(j);
-                if (!item.isEmpty() && winner(ordered, item, sample) == rule) held += item.getCount();
+                if (item.isEmpty() || protectedItems.contains(item.getItem())) continue;
+                if (winner(ordered, item, sample) == rule) held += item.getCount();
             }
             int remaining = Math.min(source.getCount(), pull ? rule.target - held : held - rule.keep);
             // Fill compatible stacks before allocating empty slots.
